@@ -96,7 +96,7 @@ function openCellRecursive(r, c) {
 
     let item = gameData.find(sq => sq.rowIdx === r && sq.colIdx === c);
 
-    if (!item || item.Стан !== -1)
+    if (!item || item.Стан !== -1 || item.Міна === 1)
         return;
 
     item.Стан = item.Цифра;
@@ -115,8 +115,9 @@ function openCellRecursive(r, c) {
 
 function checkWin() {
     let closedCell = gameData.filter(item => item.Стан === -1).length;
-
-    if (closedCell === 0) {
+    let totalMines = gameData.filter(item => item.Міна === 1).length;
+    
+    if (closedCell === totalMines) {
         document.getElementById("game-status").innerText = "Вітаю! Ви перемогли!";
     }
 }
